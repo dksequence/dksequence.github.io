@@ -5,7 +5,7 @@
   if (!dev || !timer) return;
 
   var KO = document.documentElement.lang === 'ko';
-  var T = KO ? {
+  var T = window.CT_I18N || (KO ? {
     lab: { idle: '\uc2a4\ud398\uc774\uc2a4 \ub204\ub974\uae30', hold: '\ub204\ub974\ub294 \uc911\u2026', ready: '\uc900\ube44 \uc644\ub8cc', running: '', stopped: '\uc644\ub8cc' },
     hint: { idle: 'Space \ub97c \uae38\uac8c \ub204\ub974\uc138\uc694', hold: '\uacc4\uc18d \ub204\ub974\uc138\uc694\u2026', ready: '\ucd08\ub85d\uc0c9 \u2013 \ub5bc\uba74 \uc2dc\uc791', running: 'Space \ub97c \ub20c\ub7ec \uc815\uc9c0', stopped: '\uae30\ub85d \uc800\uc7a5\ub428' },
     none: '\uc544\uc9c1 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4', on: '\ud6a8\uacfc\uc74c \ucf1c\uc9d0', off: '\ud6a8\uacfc\uc74c \uaebc\uc9d0'
@@ -13,7 +13,7 @@
     lab: { idle: 'HOLD SPACE', hold: 'HOLD\u2026', ready: 'READY', running: '', stopped: 'DONE' },
     hint: { idle: 'Hold Space', hold: 'Keep holding\u2026', ready: 'Green \u2013 release to start', running: 'Press Space to stop', stopped: 'Solve saved' },
     none: 'No solves yet', on: 'Sound on', off: 'Sound off'
-  };
+  });
 
   var AD_AFTER = 5;          // 앱 설치 안내를 보여줄 풀이 횟수(페이지 방문당 1회)
   var READY_DELAY = 300;     // 앱 기본 준비 지연(0.3초)
@@ -226,7 +226,7 @@
     var b = box.querySelector('.ytplay'); if (!b) return;
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&hl=' + (KO ? 'ko' : 'en');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0&hl=' + (document.documentElement.lang || 'en');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.title = 'TwoHand Cube Timer app video';
       box.innerHTML = ''; box.appendChild(f); ev('cube_demo_video_play');
