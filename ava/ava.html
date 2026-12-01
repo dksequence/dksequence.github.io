@@ -108,7 +108,7 @@ table.sp th{background:var(--chip);font-size:13px}
 <body>
 <div id="lock"><form id="lf"><div class="lt">AVA SNS Marketing</div><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" autofocus><button type="submit">입장</button><div id="lerr"></div></form></div>
 <div id="app" hidden>
-<div class="top"><div class="in"><span class="brand">AVA SNS Marketing</span><a href="#video" id="nVideo">영상</a><a href="#ch" id="nCh">채널</a><a href="#acc" id="nAcc">Acc Info</a><a href="#spray" id="nSpray">Spray</a></div></div>
+<div class="top"><div class="in"><span class="brand">AVA SNS Marketing</span><a href="#video" id="nVideo">영상</a><a href="#ch" id="nCh">채널정보</a><a href="#acc" id="nAcc">Acc Info</a><a href="#spray" id="nSpray">Spray</a></div></div>
 <div class="wrap">
   <div id="pVideo" hidden>
     <div class="tabs" id="tabs"></div>
@@ -233,10 +233,10 @@ LOGO.tt='<svg width="17" height="17" viewBox="0 0 24 24"><rect width="24" height
 LOGO.xh='<svg width="17" height="17" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff2442"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">XHS</text></svg>';
 function drawAcc(){
  var el=$("accList");el.innerHTML="";
- (window.ACCOUNTS||[]).forEach(function(a){
+ (window.ACCOUNTS||[]).forEach(function(a,i){
   var d=document.createElement("div");d.className="acc";
   var pl=(a.plats||[]).map(function(p){return '<span class="'+(p.ok?"":"off")+'" title="'+esc(p.st)+'">'+LOGO[p.k]+'</span>'}).join("");
-  d.innerHTML='<div><div class="em">'+esc(a.email)+'</div><div class="nm">'+esc(a.name)+'</div></div><div class="pl">'+pl+'</div>';
+  d.innerHTML='<span class="no" style="flex:none;min-width:22px">'+(i+1)+'</span><div><div class="em">'+esc(a.email)+'</div><div class="nm">'+esc(a.name)+'</div></div><div class="pl">'+pl+'</div>';
   el.appendChild(d)})
 }
 function drawSpray(){
@@ -259,12 +259,20 @@ function drawCh(){
   window.CHDATA.forEach(function(c,i){var b=document.createElement("button");b.innerHTML='<img alt="" src="'+c.img.profile+'">'+FLAG[c.lang]+esc(c.ch);if(i===CHSEL)b.className="on";b.onclick=function(){CHSEL=i;drawCh()};cc.appendChild(b)});
   var c=window.CHDATA[CHSEL];
   function hs(a){return a.map(function(x){return "<span>"+esc(x)+"</span>"}).join("")}
-  cb.innerHTML='<div class="chb"><div class="left">'+
-   '<div class="box"><h3>'+LOGO.yt+'유튜브 채널 화면</h3><img class="pv" alt="" src="'+c.img.ytp+'">'+
-   '<div class="lb">채널 설명</div><p class="t">'+esc(c.yt.desc)+'</p>'+
+  var live=c.live?('<div class="box" style="border-color:#17804a"><h3 style="color:#17804a">✅ 실제 개설됨 · 지금 바로 확인</h3>'+
+   '<div class="hd" style="margin-bottom:8px">'+
+    (c.yt.url?'<a href="'+esc(c.yt.url)+'" target="_blank" rel="noopener" style="background:#d61820;color:#fff;border-radius:16px;padding:6px 14px;text-decoration:none;font-weight:700">'+LOGO.yt+' 유튜브 채널 열기 ↗</a>':'')+
+    (c.ig.url?' <a href="'+esc(c.ig.url)+'" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#fdc468,#df4996,#4f5bd5);color:#fff;border-radius:16px;padding:6px 14px;text-decoration:none;font-weight:700;margin-left:6px">'+LOGO.ig+' 인스타그램 열기 ↗</a>':'')+
+   '</div>'+
+   (c.img.realBanner?'<div class="lb">실제 유튜브 배너(API로 오늘 확인)</div><img class="pv" alt="" src="'+c.img.realBanner+'">':'')+
+   (c.img.realProfile?'<div class="lb">실제 프로필 사진(API로 오늘 확인)</div><img class="pv" alt="" style="max-width:120px;border-radius:50%" src="'+c.img.realProfile+'">':'')+
+   '</div>'):'';
+  cb.innerHTML='<div class="chb"><div class="left">'+live+
+   '<div class="box"><h3>'+LOGO.yt+'유튜브 채널 화면 <small style="color:#9aa1ae;font-weight:400">(초기 시안)</small></h3><img class="pv" alt="" src="'+c.img.ytp+'">'+
+   '<div class="lb">채널 설명'+(c.live?' (실제 적용됨)':'')+'</div><p class="t">'+esc(c.yt.desc)+'</p>'+
    '<div class="lb">핸들 후보</div><div class="hd">'+hs(c.yt.handles)+'</div></div>'+
-   '<div class="box"><h3>배너 원본</h3><img class="pv" alt="" src="'+c.img.banner+'"></div></div>'+
-   '<div class="left"><div class="box"><h3>'+LOGO.ig+'인스타그램 프로필</h3><img class="pv" alt="" src="'+c.img.igp+'">'+
+   '<div class="box"><h3>배너 원본(시안)</h3><img class="pv" alt="" src="'+c.img.banner+'"></div></div>'+
+   '<div class="left"><div class="box"><h3>'+LOGO.ig+'인스타그램 프로필 <small style="color:#9aa1ae;font-weight:400">(초기 시안)</small></h3><img class="pv" alt="" src="'+c.img.igp+'">'+
    '<div class="lb">소개글</div><p class="t">'+esc(c.ig.bio)+'</p>'+
    '<div class="lb">사용자명 후보</div><div class="hd">'+hs(c.ig.users)+'</div></div>'+(c.tt?'<div class="box"><h3>'+LOGO.tt+'틱톡 프로필</h3><img class="pv" alt="" src="'+c.img.ttp+'">'+'<div class="lb">소개글</div><p class="t">'+esc(c.tt.bio)+'</p>'+'<div class="lb">사용자명 후보</div><div class="hd">'+hs(c.tt.users)+'</div></div>':'')+(c.xh?'<div class="box"><h3>'+LOGO.xh+'샤오홍슈 프로필</h3><img class="pv" alt="" src="'+c.img.xhp+'">'+'<div class="lb">소개글</div><p class="t">'+esc(c.xh.bio)+'</p>'+'<div class="lb">ID 후보</div><div class="hd">'+hs(c.xh.ids)+'</div></div>':'')+'</div></div>'})}
 function route(){
