@@ -6,6 +6,9 @@
 - [DKsequence Apps (English)](https://dksequence.com/apps/): all apps by genre
 - [DKsequence 앱 모음 (한국어)](https://dksequence.com/apps/ko/): 장르별 전체 앱
 
+## Online tools
+- [Online cube timer](https://dksequence.com/cubetimer/): browser speedcube timer with two-hand start, scrambles and averages, available in 21 languages.
+
 ## Apps
 - [My Life Time](https://dksequence.com/apps/mylifetime/): A life countdown clock — see the time you have left in hours, minutes, seconds. (Lifestyle)
 - [Dice Box 3D](https://dksequence.com/apps/dicebox/): Shake to roll lifelike 3D dice. A dice roller for board games, TRPG and choices. (Casual)
@@ -27,7 +30,7 @@
 - [Fun IQ Test](https://dksequence.com/apps/iqtest/): Estimate your IQ across 6 cognitive domains in a test built like the real thing. (Entertainment)
 - [Number Baseball](https://dksequence.com/apps/numbaseball/): Crack the secret number with strikes and balls. Duel 20 bosses at Bulls & Cows. (Puzzle)
 - [WiFi QR Code](https://dksequence.com/apps/wifiqr/): Turn your Wi-Fi password into a QR code - guests just scan it to share and join. (Tools)
-- [Fake Incoming Call](https://dksequence.com/apps/fakecall/): Schedule a fake incoming call to escape meetings, dates and awkward moments. (Tools)
+- [Rescue Call](https://dksequence.com/apps/fakecall/): Schedule a fake incoming call to escape meetings, dates and awkward moments. (Tools)
 - [Five in a Row](https://dksequence.com/apps/omokfighter/): Beat Gomoku masters across a world map — five in a row strategy board game. (Board)
 - [BlowCake](https://dksequence.com/apps/blowcake/): Blow out the candles with your own breath. 30 photoreal birthday cakes to light. (Entertainment)
 - [Math King](https://dksequence.com/apps/mathking/): Climb 11 ranks of real math, from grade school to college. Practice as a game. (Education)
@@ -40,7 +43,7 @@
 - [Chess Human vs AI](https://dksequence.com/apps/chesshuman/): A 30-stage chess adventure — beat the AI empire and prove human greatness. (Board)
 - [Times Bomb](https://dksequence.com/apps/timesbomb/): Answer times tables before the fuse burns out, then pass the bomb along. (Casual)
 - [Focus Master](https://dksequence.com/apps/shellgame/): 60 quick brain games for focus, memory and reaction. Track your daily progress. (Puzzle)
-- [Russian Roulette](https://dksequence.com/apps/tableroulette/): Pick who's 'it' with three roulette modes. A party game for any gathering. (Board)
+- [Russian Roulette](https://dksequence.com/apps/tableroulette/): Six party games on one phone: roulette, pass the bomb, bottle, truth or dare (Board)
 - [Half of Me](https://dksequence.com/apps/halffaceb/): Split your selfie, measure the symmetry, and see what each half says about you. (Entertainment)
 - [Noise Radar](https://dksequence.com/apps/noisemeter/): Detect the noise around you like radar — a real-time decibel and sound meter. (Tools)
 - [Arrow Escape](https://dksequence.com/apps/whoosharrow/): Untangle the order and send every neon arrow out. 300 verified levels. (Puzzle)
@@ -82,7 +85,7 @@
 - [Dewpath](https://dksequence.com/apps/dewpath/): Slide the pieces to join the channel and send the dew to the seed. 600 levels. (Puzzle)
 - [Fruitpour](https://dksequence.com/apps/fruitpour/): Gather each juice color into one bottle. 600 levels, undo, 12 languages in app. (Puzzle)
 - [Paper Maze](https://dksequence.com/apps/papermaze/): Only the crayon in your hand can pass. Draw the path, print it too. (Puzzle)
-- [Pongboard](https://dksequence.com/apps/pongboard/): Table tennis scoreboard with landscape mode and screen cloning. (Sports)
+- [Pongboard](https://dksequence.com/apps/pongboard/): Table tennis scoreboard with flip, umpire and LED skins and screen cloning. (Sports)
 - [Linkjong](https://dksequence.com/apps/linkjong/): Connect two matching tiles to clear them. On most boards, the tiles then shift. (Puzzle)
 - [Gemgrove](https://dksequence.com/apps/gemgrove/): A match 3 puzzle with no timer. Take the time you need on every move. (Puzzle)
 - [Birdieboard](https://dksequence.com/apps/birdieboard/): Badminton scoreboard with landscape mode and screen cloning. (Sports)
@@ -123,7 +126,7 @@
 - [Study Timer](https://dksequence.com/apps/studydash/): A study timer with a living gauge. Count up or down, 15 skins, daily records. (Productivity)
 - [Quick Settings](https://dksequence.com/apps/quicksettings/): Open Wi-Fi, Bluetooth, brightness and more from a home screen icon in one tap (Tools)
 - [Zilmon Onecard](https://dksequence.com/apps/zilmononecard/): Beat 100 stages of classic Onecard! Stack attacks, block, unleash Jokers. (Card)
-- [TwoHand Cube Timer](https://dksequence.com/apps/twohandcubetimer/): Press both pads, lift one hand to start. A hardware-timer feel on your phone (Tools)
+- [TwoHand Cube Timer](https://dksequence.com/apps/twohandcubetimer/): Two-hand speedcube timer plus 3D F2L, OLL and PLL algorithm study (Tools)
 - [Lunamap](https://dksequence.com/apps/lunamap/): Lunar and solar dates side by side, with events, alerts and your own decorations (Productivity)
 - [Water Beaker](https://dksequence.com/apps/waterbeaker/): Your phone becomes a beaker that fills as you drink, to log water every day (Health & Fitness)
 - [Hourglass](https://dksequence.com/apps/hourglass/): Tilt to pour a lifelike sand hourglass. Set 1–60 minutes and focus. (Tools)
