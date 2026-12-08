@@ -140,3 +140,4 @@
 - [Survival Runway](https://dksequence.com/apps/survivalrunway/): Enter your savings and monthly costs to see how many months you can last (Finance)
 - [Beat Spin](https://dksequence.com/apps/beatspin/): Unlock 70 spinners by leveling up. Flick, measure, and party to the beat (Casual)
 - [Crackly](https://dksequence.com/apps/crackly/): Fake cracked screen: 50 cracks, leaks and glitches, even on your own screenshots (Entertainment)
+- [K-POP Word Book](https://dksequence.com/apps/kpopwordbook/): Korean for K-pop fans: swipe through words, listen, and type them yourself. (Education)
