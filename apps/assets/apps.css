@@ -43,3 +43,14 @@ footer .bd{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wra
 @media (max-width:640px){.grid{grid-template-columns:1fr}.brand small{display:none}.shots img{height:52vh}.num{font-size:26px}}
 .dl{margin:1.2em 0 .4em}.dl a{display:inline-block;padding:11px 22px;border-radius:8px;background:#fff;color:#111;font-weight:700;font-size:15px;text-decoration:none;transition:.15s}.dl a:hover{opacity:.85}
 .dlnote{margin:.2em 0 0;color:#9a9a9a;font-size:13px}
+.shots{padding-bottom:16px}
+.shots::-webkit-scrollbar{height:16px}
+.shots::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px}
+.shots::-webkit-scrollbar-thumb{background:rgba(255,255,255,.78);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+.shots::-webkit-scrollbar-thumb:hover{background:#fff;background-clip:padding-box}
+.shots::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){.shots{scrollbar-color:rgba(255,255,255,.7) rgba(255,255,255,.07)}}
+.shnav{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.shnav[hidden]{display:none}
+.shnav button{width:120px;height:48px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;transition:.15s}
+.shnav button:hover{background:#fff;color:#000}
