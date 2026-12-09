@@ -101,3 +101,16 @@ kbd{display:inline-block;font:700 .85em/1 Consolas,"Courier New",monospace;color
 #evt{border:1.5px solid rgba(255,255,255,.38);background:rgba(255,255,255,.08);border-radius:10px;padding:6px 12px;margin-top:-2px}
 #evt::after{content:" \25BE";font-size:11px}
 html[lang=ko] .plab{letter-spacing:0;font-size:12px}
+/* 1.7.0 홈: 히어로 교체·음악/설정 단추 (스크린샷 위에 겹침) */
+#home .hhero{position:absolute;left:0;top:0;width:100%;height:26.72%;object-fit:cover;pointer-events:none;user-select:none}
+#home .hkey{position:absolute;left:89.44%;top:.83%;width:9.81%;height:auto;pointer-events:none;user-select:none}
+#musicbtn{all:unset;box-sizing:border-box;position:absolute;left:2.22%;top:1.25%;width:7.41%;aspect-ratio:1;background:#ffd21f;clip-path:polygon(27% 0,100% 0,100% 73%,73% 100%,0 100%,0 27%);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+#musicbtn svg{width:58%;height:58%;fill:#111317}
+#musicbtn.on .i-off,#musicbtn.off .i-on{display:none}
+#musicbtn:hover{background:#ffe14d}
+#musicbtn:focus-visible{background:#fff}
+/* 1.7.0 패드: 호는 위쪽, 지문 원은 아래쪽(앱 배치) */
+.pad svg{overflow:visible}
+.pad svg .arc{transform:translateY(-63px)}
+.pad svg circle,.pad svg path:not(.arc){transform:translateY(79px)}
+#timer[data-state=ready] .pad svg circle{fill:#123022}

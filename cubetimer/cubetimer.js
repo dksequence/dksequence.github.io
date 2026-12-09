@@ -24,7 +24,7 @@
     try {
       if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
       actx = new (window.AudioContext || window.webkitAudioContext)();
-      ['press', 'ready', 'start', 'stop', 'best'].forEach(function (n) {
+      ['press', 'ready', 'start', 'stop', 'best', 'click'].forEach(function (n) {
         fetch('/cubetimer/audio/' + n + '.wav').then(function (r) { return r.arrayBuffer(); })
           .then(function (b) { return actx.decodeAudioData(b); })
           .then(function (d) { bufs[n] = d; }).catch(function () {});
@@ -158,6 +158,7 @@
   function openTimer() {
     if (busy || view !== 'home') return; busy = true; view = 'rotating';
     ev('cube_demo_open'); audioInit();
+    bgmStop();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     try { stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
     dev.classList.add('rot');
@@ -172,13 +173,14 @@
   }
   function closeTimer() {
     if (busy || view !== 'timer' || state === 'running') return; busy = true; view = 'rotating';
+    heroNext();
     clearTimeout(holdTimer);
     dev.classList.add('notrans');
     timer.classList.remove('show');
     dev.classList.remove('landscape'); dev.classList.add('portrait', 'rot');
     void dev.offsetWidth; dev.classList.remove('notrans');
     requestAnimationFrame(function () { dev.classList.remove('rot'); });
-    setTimeout(function () { view = 'home'; busy = false; }, 1000);
+    setTimeout(function () { view = 'home'; busy = false; bgmPlay(); }, 1000);
   }
   $('start').addEventListener('click', openTimer);
   $('back').addEventListener('click', function () { this.blur(); closeTimer(); });
@@ -232,6 +234,62 @@
       box.innerHTML = ''; box.appendChild(f); ev('cube_demo_video_play');
     });
   })();
+
+  /* ---------- 앱 1.7.0 홈 재현: 히어로 무작위 교체 · 음악 단추 · 설정 단추 · 클릭음 ---------- */
+  var HERO_N = 11, heroLast = -1, heroEl = null;
+  function heroSrc(i) { return '/cubetimer/img/hero/twohand-cube-timer-home-hero-' + ('0' + (i + 1)).slice(-2) + '.webp'; }
+  function heroPick() {
+    var i;
+    if (heroLast < 0) i = Math.floor(Math.random() * HERO_N);
+    else { var k = Math.floor(Math.random() * (HERO_N - 1)); i = k >= heroLast ? k + 1 : k; }
+    heroLast = i; return i;
+  }
+  function heroNext() {
+    if (!heroEl) return;
+    var src = heroSrc(heroPick()), im = new Image();
+    im.onload = function () { heroEl.src = src; };
+    im.src = src;
+  }
+  var bgm = null, bgmOn = false, bgmLast = -1;
+  function bgmNext() {
+    var k = Math.floor(Math.random() * 3), i = k >= bgmLast && bgmLast >= 0 ? k + 1 : k;
+    if (bgmLast < 0) i = Math.floor(Math.random() * 4);
+    bgmLast = i; bgm.src = '/cubetimer/audio/bgm/house_' + (i + 1) + '.ogg';
+    var p = bgm.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function bgmPlay() {
+    if (!bgmOn || view !== 'home' || document.hidden) return;
+    if (!bgm) { bgm = new Audio(); bgm.volume = 0.5; bgm.addEventListener('ended', bgmNext); }
+    if (!bgm.src) bgmNext(); else { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function bgmStop() { if (bgm) bgm.pause(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) bgmStop(); else bgmPlay(); });
+  (function () {
+    var home = $('home'), start = $('start');
+    if (!home || !start) return;
+    heroEl = document.createElement('img');
+    heroEl.className = 'hhero'; heroEl.alt = ''; heroEl.draggable = false; heroEl.setAttribute('aria-hidden', 'true');
+    heroEl.src = heroSrc(heroPick());
+    var key = document.createElement('img');
+    key.className = 'hkey'; key.alt = ''; key.draggable = false; key.setAttribute('aria-hidden', 'true');
+    key.src = '/cubetimer/img/twohand-cube-timer-home-settings-key.webp';
+    home.insertBefore(heroEl, start); home.insertBefore(key, start);
+    var probe = document.createElement('audio');
+    if (!probe.canPlayType || !probe.canPlayType('audio/ogg')) return;
+    var mb = document.createElement('button');
+    mb.id = 'musicbtn'; mb.type = 'button'; mb.className = 'off'; mb.setAttribute('aria-pressed', 'false'); mb.setAttribute('aria-label', T.music || 'Music');
+    mb.innerHTML = '<svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>' +
+      '<svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2z"/></svg>';
+    home.insertBefore(mb, start);
+    mb.addEventListener('click', function () {
+      this.blur(); bgmOn = !bgmOn; this.className = bgmOn ? 'on' : 'off'; this.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+      if (bgmOn) bgmPlay(); else bgmStop();
+      ev('cube_demo_music', { on: bgmOn ? 1 : 0 });
+    });
+  })();
+  ['start', 'back', 'resetbtn', 'adx', 'adlater', 'musicbtn'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('click', function () { audioInit(); sfx('click'); });
+  });
 
   renderStats();
 })();
