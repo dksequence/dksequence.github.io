@@ -8,11 +8,12 @@
 <p>TwoHand Cube Timer는 계정·로그인 없이 동작하며, 개발자가 이용자의 개인정보를 직접 수집·저장하지 않습니다.</p>
 <h2>1. 수집하는 정보</h2>
 <ul>
-  <li><b>개발자가 개인정보를 직접 수집하지 않으며</b>, 풀이 기록·세션·스킨·언어·준비 시간 등 앱 설정값은 기기 내부에만 저장됩니다.</li>
+  <li><b>개발자가 개인정보를 직접 수집하지 않으며</b>, 풀이 기록·세션·스킨·언어·준비 시간 등 앱 설정값은 기기 내부에 저장됩니다(아래 «기기 백업» 참고).</li>
   <li><b>로컬 저장</b>: 기록과 설정은 앱 내부 저장소에 보관되고 개발자 서버로 전송되지 않으며, 앱 삭제 시 함께 삭제됩니다.</li>
+  <li><b>기기 백업</b>: 휴대전화의 Google 백업을 켠 경우, 안드로이드 기능에 따라 기록·설정이 이용자 본인의 Google 계정에 백업되고 새 기기나 재설치 때 복원될 수 있습니다. 개발자는 이 백업에 접근할 수 없습니다. 백업은 기기 설정에서 끌 수 있습니다.</li>
   <li><b>CSV 복사</b>: 이용자가 직접 기록을 CSV로 복사할 때만 기기의 클립보드로 복사되며, 개발자에게 전송되지 않습니다.</li>
   <li><b>권한</b>: 카메라·위치·연락처·저장공간 등 민감한 권한을 요청하지 않습니다.</li>
-  <li><b>마이크</b>: 설정에서 «소리로 생각·핸들링 비율 보기»를 켠 경우에만 요청합니다. 풀이 중 소리는 이 기기 안에서만 분석하며, 녹음은 분석 직후 삭제되고 저장·전송되지 않습니다. 화면에는 비율 숫자만 남습니다.</li>
+  <li><b>마이크</b>: 설정에서 «소리로 생각·돌림 비율 보기»를 켠 경우에만 요청합니다. 풀이 중 소리는 이 기기 안에서만 분석하며, 녹음은 분석 직후 삭제되고 저장·전송되지 않습니다. 화면에는 비율 숫자만 남습니다.</li>
   <li><b>알림</b>: 7일 동안 앱을 열지 않았을 때 한 번 알려 주는 용도로만 씁니다(설정에서 끌 수 있음).</li>
   <li><b>인앱결제</b>: 광고 제거 구매는 Google Play 가 처리하며, 개발자는 결제 수단 정보를 받지 않습니다.</li>
 </ul>
@@ -40,8 +41,8 @@
 </ul>
 <h2>6. 데이터 보관 / 삭제</h2>
 <ul>
-  <li><b>데이터 보관</b>: 기록·설정은 개발자가 수집·보관하지 않으며 이 기기에만 보관됩니다. 보관 기간은 이용자가 삭제하기 전까지입니다.</li>
-  <li>기록·설정 등 기기 내부 데이터는 <b>앱 삭제 시 함께 삭제</b>됩니다. 앱 안의 기록 화면에서 개별 삭제나 세션 지우기도 할 수 있습니다.</li>
+  <li><b>데이터 보관</b>: 기록·설정은 개발자가 수집·보관하지 않으며 이 기기(와 기기 백업을 켠 경우 이용자의 Google 계정)에 보관됩니다. 보관 기간은 이용자가 삭제하기 전까지입니다.</li>
+  <li>기록·설정 등 기기 내부 데이터는 <b>앱 삭제 시 함께 삭제</b>됩니다(위 «기기 백업»으로 만들어진 사본은 이용자의 Google 계정 설정에서 관리). 앱 안의 기록 화면에서 개별 삭제나 세션 지우기도 할 수 있습니다.</li>
   <li>광고·분석 데이터는 각 제공자(Google)의 정책에 따라 처리됩니다.</li>
 </ul>
 <h2>7. 문의</h2>
@@ -54,9 +55,10 @@
 <p>TwoHand Cube Timer works without any account or sign-in, and the developer does not directly collect or store users' personal information.</p>
 <h2>1. Information we collect</h2>
 <ul>
-  <li><b>The developer does not directly collect personal information.</b> Solve records, sessions, skin, language, ready delay and other settings are stored only on your device.</li>
+  <li><b>The developer does not directly collect personal information.</b> Solve records, sessions, skin, language, ready delay and other settings are stored on your device (see “Device backup” below).</li>
   <li><b>Local storage</b>: records and settings are kept in the app's private storage, are not sent to the developer's servers, and are deleted when you uninstall the app.</li>
   <li><b>CSV copy</b>: records are copied to your device clipboard only when you choose to copy them as CSV; nothing is sent to the developer.</li>
+  <li><b>Device backup</b>: if Google backup is turned on for your phone, Android may back up your records and settings to your own Google account and restore them on a new device or after reinstalling. The developer cannot access this backup. You can turn backup off in your device settings.</li>
   <li><b>Permissions</b>: the app does not request sensitive permissions such as camera, location, contacts or storage.</li>
   <li><b>Microphone</b>: requested only if you turn on “Thinking vs handling from sound” in Settings. Sound during a solve is analyzed only on this device; the recording is deleted right after analysis and is never saved or sent. Only the ratio numbers are shown.</li>
   <li><b>Notifications</b>: used only for a single reminder if you have not opened the app for 7 days (can be turned off in Settings).</li>
@@ -86,8 +88,8 @@
 </ul>
 <h2>6. Data retention and deletion</h2>
 <ul>
-  <li><b>Data retention</b>: records and settings are not collected or retained by the developer; they stay on this device until you delete them.</li>
-  <li>On-device data such as records and settings is <b>deleted when you uninstall the app</b>. You can also delete single solves or clear a session on the Records screen.</li>
+  <li><b>Data retention</b>: records and settings are not collected or retained by the developer; they stay on this device (and in your Google account if device backup is on) until you delete them.</li>
+  <li>On-device data such as records and settings is <b>deleted when you uninstall the app</b> (a copy made by device backup, described above, is managed in your Google account settings). You can also delete single solves or clear a session on the Records screen.</li>
   <li>Advertising and analytics data are handled under the policies of each provider (Google).</li>
 </ul>
 <h2>7. Contact</h2>
