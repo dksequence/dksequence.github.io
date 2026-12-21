@@ -144,3 +144,6 @@
 - [Beat Spin](https://dksequence.com/apps/beatspin/): Unlock 70 spinners by leveling up. Flick, measure, and party to the beat (Casual)
 - [Crackly](https://dksequence.com/apps/crackly/): Fake cracked screen: 50 cracks, leaks and glitches, even on your own screenshots (Entertainment)
 - [K-POP Word Book](https://dksequence.com/apps/kpopwordbook/): Korean for K-pop fans: swipe through words, listen, and type them yourself. (Education)
+- [ReceiptMan](https://dksequence.com/apps/receiptman/): Toss a receipt photo in, get a sorted expense excel or PDF out. (Finance)
+- [Morse Coach](https://dksequence.com/apps/morsetrainer/): 5 minutes a day to hear each Morse letter instantly, without counting dots (Education)
+- [Dart Caddie](https://dksequence.com/apps/dartcaddie/): Darts scoreboard for 501 & cricket that shows where to aim, from your spread (Sports)
