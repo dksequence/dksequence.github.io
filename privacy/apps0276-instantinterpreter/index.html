@@ -9,6 +9,7 @@
 <h2>1. 앱이 다루는 정보</h2>
 <ul>
   <li><b>마이크(음성)</b>: 통역할 말을 듣기 위해 마이크 권한을 사용합니다. 음성은 통역하는 동안에만 처리되고 <b>녹음 파일로 저장되지 않으며 개발자에게 전송되지 않습니다.</b></li>
+  <li><b>알림</b>: 일주일 동안 앱을 열지 않았을 때 한 번 알려 주는 용도로만 씁니다. 알림은 기기 안에서 예약되며 설정에서 끌 수 있습니다.</li>
   <li><b>통역 팩을 받은 뒤</b>: 음성 인식과 AI 번역이 기기 안에서 실행됩니다.</li>
   <li><b>통역 팩을 받기 전(기본 통역)</b>: 기기에 설치된 음성 인식 서비스(예: Speech Services by Google)를 사용합니다. 이 서비스는 설정과 언어에 따라 음성을 해당 제공자의 서버에서 처리할 수 있으며, 그 처리는 제공자의 정책을 따릅니다.</li>
   <li><b>번역(Google ML Kit)</b>: 일부 언어는 Google ML Kit 기기 내 번역을 사용합니다. 번역할 글은 기기 밖으로 전송되지 않습니다. ML Kit은 언어 자료를 Google 서버에서 내려받고, 성능 측정·진단용 정보를 Google에 보낼 수 있습니다(<a href="https://developers.google.com/ml-kit/terms">ML Kit 약관</a>).</li>
@@ -61,6 +62,7 @@
 <h2>1. Information the app handles</h2>
 <ul>
   <li><b>Microphone (speech)</b>: the app uses the microphone permission to hear what should be interpreted. Speech is processed only while interpreting; it is <b>not saved as an audio recording and is not sent to the developer.</b></li>
+  <li><b>Notifications</b>: used only for a single reminder if you have not opened the app for a week. The reminder is scheduled on the device and can be turned off in Settings.</li>
   <li><b>After the interpreter pack is downloaded</b>: speech recognition and AI translation run on your device.</li>
   <li><b>Before the interpreter pack is downloaded (basic translation)</b>: the app uses the speech recognition service installed on your device (for example Speech Services by Google). Depending on its settings and the language, that service may process speech on its provider's servers under the provider's own policy.</li>
   <li><b>Translation (Google ML Kit)</b>: some languages use Google ML Kit on-device translation. The text being translated is not sent off the device. ML Kit downloads language files from Google servers and may send performance and diagnostic information to Google (<a href="https://developers.google.com/ml-kit/terms">ML Kit terms</a>).</li>
