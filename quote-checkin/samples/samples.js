@@ -13,18 +13,6 @@ window.SAMPLES = {
    "cap": "침대"
   },
   {
-   "src": "samples/1-%EA%B0%9D%EC%8B%A4%EC%82%AC%EC%A7%84/ref_03_%EC%8A%A4%EC%9C%84%ED%8A%B8%20%EA%B1%B0%EC%8B%A4.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "스위트 거실"
-  },
-  {
-   "src": "samples/1-%EA%B0%9D%EC%8B%A4%EC%82%AC%EC%A7%84/ref_04_%EC%9D%91%EC%A0%91%20%EA%B3%B5%EA%B0%84.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "응접 공간"
-  },
-  {
    "src": "samples/1-%EA%B0%9D%EC%8B%A4%EC%82%AC%EC%A7%84/ref_05_%EC%B9%A8%EA%B5%AC.jpg",
    "type": "image",
    "ref": true,
@@ -33,40 +21,10 @@ window.SAMPLES = {
  ],
  "exterior": [
   {
-   "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_01_%EC%A0%84%EA%B2%BD%20%28%EC%A3%BC%EA%B0%84%29.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "전경 (주간)"
-  },
-  {
-   "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_02_%EC%88%98%EC%98%81%EC%9E%A5.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "수영장"
-  },
-  {
    "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_03_%EC%95%BC%EA%B2%BD.jpg",
    "type": "image",
    "ref": true,
    "cap": "야경"
-  },
-  {
-   "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_04_%ED%95%B4%20%EC%A7%88%20%EB%AC%B4%EB%A0%B5.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "해 질 무렵"
-  },
-  {
-   "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_05_%EB%93%9C%EB%A1%A0%20%EC%A0%84%EA%B2%BD.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "드론 전경"
-  },
-  {
-   "src": "samples/2-%EC%A0%84%EA%B2%BD%EC%99%B8%EA%B4%80/ref_06_%EB%93%9C%EB%A1%A0%20%EC%88%98%EC%A7%81%20%EC%A0%84%EA%B2%BD.jpg",
-   "type": "image",
-   "ref": true,
-   "cap": "드론 수직 전경"
   }
  ],
  "lobby": [
@@ -77,22 +35,28 @@ window.SAMPLES = {
    "cap": "로비"
   },
   {
-   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_02_%EB%9D%BC%EC%9A%B4%EC%A7%80.jpg",
+   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_02_%EC%A1%B0%EC%8B%9D%EB%8B%B9.jpg",
+   "type": "image",
+   "ref": true,
+   "cap": "조식당"
+  },
+  {
+   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_03_%EB%9D%BC%EC%9A%B4%EC%A7%80.jpg",
    "type": "image",
    "ref": true,
    "cap": "라운지"
   },
   {
-   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_03_%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%C2%B7%EB%B0%94.jpg",
+   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_04_%EC%84%B8%ED%83%81%EC%8B%A4.jpg",
    "type": "image",
    "ref": true,
-   "cap": "레스토랑·바"
+   "cap": "세탁실"
   },
   {
-   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_04_%ED%9C%B4%EA%B2%8C%20%EA%B3%B5%EA%B0%84.jpg",
+   "src": "samples/3-%EB%A1%9C%EB%B9%84%EB%B6%80%EB%8C%80%EC%8B%9C%EC%84%A4/ref_05_%EB%AC%BC%ED%92%88%20%EB%B3%B4%EA%B4%80%EC%8B%A4.jpg",
    "type": "image",
    "ref": true,
-   "cap": "휴게 공간"
+   "cap": "물품 보관실"
   }
  ],
  "detail": [
@@ -157,12 +121,6 @@ window.SAMPLES = {
    "type": "video",
    "ref": true,
    "cap": "객실 팬 촬영"
-  },
-  {
-   "src": "samples/5-%EA%B0%9D%EC%8B%A4%EC%98%81%EC%83%81/ref_05_%EC%88%98%EC%98%81%EC%9E%A5%20%EC%A0%84%EA%B2%BD.mp4",
-   "type": "video",
-   "ref": true,
-   "cap": "수영장 전경"
   }
  ],
  "v-ota": [
