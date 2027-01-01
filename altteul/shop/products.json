@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "name": "덕유산 관광곤도라",
+   "hook": "힘들게 안 올라도 닿는, 하얀 산 위",
+   "kind": "travel",
+   "link": "https://link.coupang.com/a/jWCtDWBqE0",
+   "img": "img/1.webp",
+   "yt": "Yeb3bhINYOM",
+   "tags": [
+    "국내여행",
+    "겨울여행",
+    "여행추천",
+    "덕유산관광곤도라",
+    "전북여행"
+   ],
+   "until": "2027-02-21",
+   "ts": 1798787755
+  },
+  {
+   "n": 2,
+   "name": "알펜시아 스키장",
+   "hook": "올겨울 첫 스키, 대관령에서 어때요?",
+   "kind": "travel",
+   "link": "https://link.coupang.com/a/jWCvowyipE",
+   "img": "img/2.webp",
+   "yt": "NqmYNnAEpA8",
+   "tags": [
+    "국내여행",
+    "겨울여행",
+    "여행추천",
+    "알펜시아스키장",
+    "강원여행"
+   ],
+   "until": "2027-02-06",
+   "ts": 1798791900
+  }
+ ],
+ "hot": [
+  1,
+  2
+ ]
+}
