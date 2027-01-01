@@ -53,11 +53,28 @@
    ],
    "until": "2027-01-24",
    "ts": 1798802181
+  },
+  {
+   "n": 4,
+   "name": "쿠첸 CEO-F160",
+   "hook": "식탁 위 전골, 불꽃 없이 끓인다면?",
+   "kind": "product",
+   "link": "https://link.coupang.com/a/jXxmu0VdaS",
+   "img": "img/4.webp",
+   "yt": "Ddi33EUb0vU",
+   "tags": [
+    "추천템",
+    "쿠첸",
+    "인덕션"
+   ],
+   "until": "2027-02-28",
+   "ts": 1798813099
   }
  ],
  "hot": [
   1,
   2,
-  3
+  3,
+  4
  ]
 }
