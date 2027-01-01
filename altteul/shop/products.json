@@ -69,12 +69,29 @@
    ],
    "until": "2027-02-28",
    "ts": 1798813099
+  },
+  {
+   "n": 5,
+   "name": "타포 Tapo C200",
+   "hook": "집 비운 사이, 뭐 하고 있을까요?",
+   "kind": "product",
+   "link": "https://link.coupang.com/a/jXxqp9gYik",
+   "img": "img/5.webp",
+   "yt": "v-oqfU48teM",
+   "tags": [
+    "추천템",
+    "타포",
+    "홈카메라"
+   ],
+   "until": "2027-01-30",
+   "ts": 1798824656
   }
  ],
  "hot": [
   1,
   2,
   4,
-  3
+  3,
+  5
  ]
 }
