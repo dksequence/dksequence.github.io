@@ -75,7 +75,7 @@ kbd{display:inline-block;font:700 .85em/1 Consolas,"Courier New",monospace;color
 #adx{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font:400 24px/34px Arial,sans-serif;text-align:center;border:1px solid rgba(255,255,255,.35);z-index:2}
 #adx:hover{background:#000}
 #adlater{all:unset;cursor:pointer;display:block;margin:10px auto 0;color:#9a9a9a;font-size:13px;text-decoration:underline}
-@media (max-width:899px),(hover:none) and (pointer:coarse){.demo-only{display:none}.mobile-only{display:block}.gallery figure.h{flex-basis:44%}.gallery figure.v{flex-basis:30%}.skins{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}}
+@media (max-width:899px),(hover:none) and (pointer:coarse){span.demo-only{display:none}.mobile-only{display:block}.gallery figure.h{flex-basis:44%}.gallery figure.v{flex-basis:30%}.skins{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}}
 
 .hd h1{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.5px}.hd{margin-bottom:0}.tagline{font-size:15px}#demo-sec>h2{margin-top:22px;padding-top:14px}
 .skinnote{color:#a9a9a9;font-size:13px;margin:0 0 14px}
@@ -114,3 +114,70 @@ html[lang=ko] .plab{letter-spacing:0;font-size:12px}
 .pad svg .arc{transform:translateY(-63px)}
 .pad svg circle,.pad svg path:not(.arc){transform:translateY(79px)}
 #timer[data-state=ready] .pad svg circle{fill:#123022}
+/* 2027-01 폰(터치): 목업 단추를 누르면 타이머가 화면 전체로 열림 */
+html[lang=ja] body{word-break:normal;line-break:strict}
+html.ct-full,html.ct-full body{overflow:hidden;overscroll-behavior:none}
+@media (max-width:899px),(hover:none) and (pointer:coarse){
+#start span{font-size:calc(15px / var(--k,1));padding:.65em .95em}
+.keyhint{font-size:16px;line-height:1.5;color:#e6e6e6;max-width:520px}
+#recent h3{font-size:14px}#recentlist li{font-size:15px;padding:8px 14px}
+#mobile-cta{text-align:center;margin:28px 0 8px}#mobile-cta .play{display:inline-block}
+#ad{box-sizing:border-box;max-height:100%;overflow:auto}#ad p{font-size:15px}#ad .adtag{font-size:12px;line-height:30px;margin-bottom:12px}
+#adx{width:46px;height:46px;line-height:46px;font-size:28px;top:6px;right:6px}
+#adlater{font-size:16px;color:#c8c8c8;padding:12px 22px;margin-top:4px}
+}
+@media (orientation:landscape) and (max-height:480px){
+#adwrap{padding:8px}
+#ad{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:18px;align-items:center;width:min(720px,100%);padding:10px 16px}
+#ad>*{grid-column:2}#ad>img{grid-column:1;grid-row:1/6}#ad>#adx{grid-column:auto}
+#ad h3{margin:0 0 2px;font-size:18px;line-height:1.25}#ad p{margin:2px 0 6px;line-height:1.35}#ad .adtag{margin:0 0 15px}#ad .play{justify-self:center}#ad .play img{height:50px}#adlater{margin-top:0;padding:9px 22px}
+}
+@media (orientation:portrait) and (max-height:520px){
+#ad{padding:12px 18px}#ad h3{margin-top:8px}#ad p{margin-bottom:6px}#adlater{margin-top:0;padding:8px 22px}
+}
+#timer.full{position:fixed;inset:0;z-index:55;padding:10px;gap:10px;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;animation:none}
+#timer.full.show{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.85fr) minmax(0,1fr)}
+#timer.full *{touch-action:none}
+#timer.full #lcdwrap{grid-row:1;grid-column:1/-1;gap:10px;padding:10px;min-height:0}
+#timer.full #padL{grid-row:2;grid-column:1}#timer.full #padR{grid-row:2;grid-column:2}
+#timer.full .pad{min-width:0;border-width:3px;border-radius:38px;transition:border-color .12s,box-shadow .12s}
+#timer.full .pad svg{width:auto;height:58%;max-width:80%;aspect-ratio:1;margin:0;left:50%;top:44%;transform:translate(-50%,-50%)}
+#timer.full .pad svg .arc{transform:translateY(-22px)}
+#timer.full .pad svg circle,#timer.full .pad svg path:not(.arc){transform:translateY(8px)}
+#timer.full .pad .plab{bottom:14px;font-family:Arial,sans-serif;font-size:clamp(16px,2.9vmin,28px);letter-spacing:.5px}
+#timer.full[data-state=hold] .pad{border-color:#ff4d4d}
+#timer.full[data-state=ready] .pad{border-color:#35f06f;box-shadow:0 0 26px rgba(53,240,111,.45),inset 0 0 30px rgba(53,240,111,.16)}
+#timer.full #back,#timer.full #sndbtn,#timer.full #resetbtn{top:10px;width:48px;height:48px;font-size:24px;line-height:45px}
+#timer.full #back{left:10px}#timer.full #resetbtn{right:10px}#timer.full #sndbtn{right:66px}
+#timer.full #sndbtn svg{width:26px;height:26px;margin-top:10px;fill:currentColor}#timer.full #sndbtn .i-off,#timer.full #sndbtn.off .i-on{display:none}#timer.full #sndbtn.off .i-off{display:inline}#timer.full #sndbtn.off{color:#9aa0a4}
+#timer.full[data-state=running] #lcdwrap button{pointer-events:none}
+#timer.full #evt{min-height:48px;box-sizing:border-box;display:flex;align-items:center;margin:0;font-size:clamp(18px,3vmin,30px);border-color:transparent;background:none}
+#timer.full #evt::after{content:none}
+#timer.full #lcd{padding:12px 14px;font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace}
+#timer.full #scr-row{font-size:clamp(14px,2.2vmin,22px);letter-spacing:.5px}
+#timer.full #scramble{font-size:clamp(14px,calc((100vw - 78px) / 17.8),28px);line-height:1.45;min-height:2.9em;letter-spacing:0;word-spacing:0;margin-top:8px}
+#timer.full #time{flex:1 1 0;min-height:0;line-height:1;letter-spacing:0;font-size:min(24vw,12vh)}
+#timer.full #mini{font-family:Arial,sans-serif;font-size:clamp(13px,4vw,18px);letter-spacing:0;white-space:nowrap;gap:8px;font-variant-numeric:tabular-nums}
+#timer.full #aos small{font-size:clamp(12px,2vmin,20px);letter-spacing:1px}#timer.full #aos b{font-size:clamp(17px,3vmin,30px)}
+#timer.full #aos div{padding:6px 10px}
+#timer.full #hint{font-family:Arial,sans-serif;font-size:clamp(18px,3.4vmin,34px);letter-spacing:0;padding:2px 0 4px;color:#fff}
+@media (orientation:landscape){
+#timer.full.show{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#timer.full #padL{grid-row:1;grid-column:1}#timer.full #lcdwrap{grid-row:1;grid-column:2}#timer.full #padR{grid-row:1;grid-column:3}
+#timer.full #scramble{font-size:clamp(15px,2.3vw,26px)}
+}
+@media (orientation:portrait) and (max-height:700px){
+#timer.full #scr-row{display:none}#timer.full #lcd{padding:8px 14px}#timer.full #scramble{margin-top:0}
+#timer.full #lcdwrap{gap:8px}#timer.full #aos div{display:flex;align-items:center;justify-content:space-between;padding:5px 10px}#timer.full #aos b{font-size:17px}
+}
+@media (orientation:portrait) and (max-height:520px){
+#timer.full #aos{display:none}
+}
+@media (orientation:landscape) and (max-height:480px){
+#timer.full{padding:8px;gap:8px}#timer.full.show{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)}#timer.full #lcdwrap{gap:6px;padding:8px}
+#timer.full #evt,#timer.full #scr-row{display:none}#timer.full .pad .plab{font-size:clamp(12px,2vw,17px);letter-spacing:0}
+#timer.full #hint{order:-1;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 118px 0 62px;font-size:16px;line-height:1.15}
+#timer.full #back,#timer.full #sndbtn,#timer.full #resetbtn{top:8px;height:44px;line-height:41px}
+#timer.full #lcd{padding:6px 12px}#timer.full #scramble{margin-top:0;line-height:1.3;min-height:2.6em}
+#timer.full #aos div{display:flex;align-items:center;justify-content:space-between;padding:4px 10px}
+}

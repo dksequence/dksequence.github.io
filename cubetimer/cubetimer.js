@@ -15,6 +15,17 @@
     none: 'No solves yet', on: 'Sound on', off: 'Sound off'
   });
 
+  /* ---------- 폰(터치) 문구 ---------- */
+  var TT = T.touch || (KO ? {
+    open: '\ub20c\ub7ec\uc11c \ud0c0\uc774\uba38 \uc5f4\uae30', lab: '\uae38\uac8c \ub204\ub974\uae30', idle: '\ud328\ub4dc\ub97c \uae38\uac8c \ub204\ub974\uc138\uc694', running: '\ud654\uba74\uc744 \ub20c\ub7ec \uc815\uc9c0',
+    how: '\ud328\ub4dc\ub97c \uae38\uac8c \ub20c\ub7ec \ucd08\ub85d\uc0c9\uc774 \ub418\uba74 \ub5bc\uc11c \uc2dc\uc791\ud558\uace0, \ud654\uba74\uc744 \ub204\ub974\uba74 \uc815\uc9c0\ud569\ub2c8\ub2e4.'
+  } : {
+    open: 'Tap to open the timer', lab: 'HOLD', idle: 'Hold the pads', running: 'Tap to stop',
+    how: 'Hold the pads until they turn green, lift to start, tap to stop.'
+  });
+  var SMALL = window.matchMedia ? window.matchMedia('(max-width:899px),(hover:none) and (pointer:coarse)') : { matches: false };
+  var full = false;          // true = 폰에서 화면 전체로 연 상태
+
   var AD_AFTER = 5;          // 앱 설치 안내를 보여줄 풀이 횟수(페이지 방문당 1회)
   var READY_DELAY = 300;     // 앱 기본 준비 지연(0.3초)
 
@@ -40,11 +51,19 @@
   function ev(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
 
   /* ---------- 화면 맞춤 ---------- */
+  var fitW = 0, keyText = null;
   function fit() {
-    var k = Math.min(1, (window.innerWidth - 32) / 780, (window.innerHeight - 70) / 780);
+    var sm = SMALL.matches, kh = $('keyhint'), tip = $('start').querySelector('span');
+    if (keyText === null) keyText = [kh ? kh.innerHTML : '', tip ? tip.textContent : ''];
+    if (kh) { if (sm) kh.textContent = TT.how; else kh.innerHTML = keyText[0]; }
+    if (tip) tip.textContent = sm ? TT.open : keyText[1];
+    if (sm && fitW === window.innerWidth) return;
+    fitW = window.innerWidth;
+    var k = Math.min(1, (window.innerWidth - 32) / (sm ? 460 : 780), (window.innerHeight - 70) / 780);
     k = Math.max(k, 0.5);
     stage.style.height = Math.round(780 * k) + 'px';
     stageIn.style.transform = 'scale(' + k + ')';
+    stageIn.style.setProperty('--k', k);
   }
   window.addEventListener('resize', fit); fit();
 
@@ -100,13 +119,26 @@
   function setState(s) {
     state = s; timer.setAttribute('data-state', s);
     var labs = timer.querySelectorAll('.plab'), i;
-    for (i = 0; i < labs.length; i++) labs[i].textContent = LAB[s];
-    $('hint').textContent = HINT[s];
+    for (i = 0; i < labs.length; i++) labs[i].textContent = full && s === 'idle' ? TT.lab : LAB[s];
+    $('hint').textContent = full && TT[s] ? TT[s] : HINT[s];
   }
   function showTime(txt) {
     var el = $('time'); el.textContent = txt; el.className = txt.length > 6 ? 'long' : '';
+    if (full) fitTime(txt.length);
   }
-  function newScramble() { $('scramble').textContent = scramble(); }
+  var timeKey = '';
+  function fitTime(n, force) {   // 폰: 남은 칸 안에서 시간 글자를 가장 크게
+    n = Math.max(5, n);
+    var el = $('time'), key = n + '/' + window.innerWidth + '/' + window.innerHeight;
+    if (!force && key === timeKey) return;
+    timeKey = key;
+    var m = $('mini'); m.style.fontSize = '';
+    var fs = parseFloat(window.getComputedStyle(m).fontSize);
+    if (m.scrollWidth > m.clientWidth) m.style.fontSize = Math.max(10, Math.floor(fs * m.clientWidth / m.scrollWidth * 10) / 10) + 'px';
+    el.style.fontSize = Math.floor(Math.min(el.clientWidth / (n * 0.62), el.clientHeight * 0.94)) + 'px';
+  }
+  window.addEventListener('resize', function () { if (full) fitTime($('time').textContent.length, true); });
+  function newScramble() { $('scramble').textContent = scramble(); if (full) fitTime($('time').textContent.length, true); }
   function tick() {
     if (state !== 'running') return;
     showTime(fmt(performance.now() - t0));
@@ -114,14 +146,14 @@
   }
   function adOpen() { return !$('adwrap').hidden; }
 
-  function down() {
+  function down(at) {
     if (view !== 'timer' || adOpen()) return;
     if (state === 'idle' || state === 'stopped') {
       if (state === 'stopped') return;   // 손을 뗀 뒤 다음 풀이
       sfx('press'); setState('hold'); showTime('0.00');
       holdTimer = setTimeout(function () { if (state === 'hold') { setState('ready'); sfx('ready'); } }, READY_DELAY);
     } else if (state === 'running') {
-      var ms = performance.now() - t0;
+      var ms = (at || performance.now()) - t0;
       cancelAnimationFrame(raf);
       var prevBest = solves.length ? Math.min.apply(null, solves) : null;
       solves.push(ms); swallowUp = true;
@@ -131,11 +163,11 @@
       if (solves.length === AD_AFTER && !adShown) adPending = true;
     }
   }
-  function up() {
+  function up(at) {
     if (view !== 'timer') return;
     if (swallowUp) { swallowUp = false; setState('idle'); maybeAd(); return; }
     if (state === 'hold') { clearTimeout(holdTimer); setState('idle'); }
-    else if (state === 'ready') { sfx('start'); t0 = performance.now(); setState('running'); raf = requestAnimationFrame(tick); }
+    else if (state === 'ready') { sfx('start'); t0 = at || performance.now(); setState('running'); raf = requestAnimationFrame(tick); }
   }
 
   document.addEventListener('keydown', function (e) {
@@ -182,8 +214,54 @@
     requestAnimationFrame(function () { dev.classList.remove('rot'); });
     setTimeout(function () { view = 'home'; busy = false; bgmPlay(); }, 1000);
   }
-  $('start').addEventListener('click', openTimer);
-  $('back').addEventListener('click', function () { this.blur(); closeTimer(); });
+  /* ---------- 폰: 화면 전체로 열고 손으로 조작 ---------- */
+  var pushed = false, pts = {}, wl = null, eat = false;   // eat = 멈추려고 친 손이 위쪽 단추까지 누르지 않게
+  function wake() {          // 푸는 동안 화면이 꺼지지 않게
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { if (full) wl = w; else w.release(); }).catch(function () {}); } catch (e) {}
+  }
+  function openFull() {
+    if (busy || view !== 'home') return;
+    full = true; view = 'timer'; pts = {}; eat = false;
+    if (!$('sndbtn').querySelector('svg')) $('sndbtn').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-on" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/><path class="i-off" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+    ev('cube_demo_open', { mode: 'touch' }); audioInit(); bgmStop();
+    document.body.appendChild(timer); timer.classList.add('full', 'show');
+    document.documentElement.classList.add('ct-full');
+    try { history.pushState({ ct: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+    newScramble(); setState('idle'); showTime('0.00'); renderStats(); wake();
+  }
+  function closeFull() {
+    if (!full) return;
+    clearTimeout(holdTimer); cancelAnimationFrame(raf); swallowUp = false;
+    full = false; setState('idle'); showTime('0.00'); $('time').style.fontSize = ''; $('mini').style.fontSize = ''; timeKey = ''; view = 'home'; closeAd();
+    timer.classList.remove('full', 'show'); $('scr').appendChild(timer);
+    document.documentElement.classList.remove('ct-full');
+    if (wl) { try { wl.release(); } catch (e) {} wl = null; }
+    heroNext(); bgmPlay();
+  }
+  window.addEventListener('popstate', closeFull);
+  document.addEventListener('visibilitychange', function () { if (full && !document.hidden) wake(); });
+  function when(e) { var n = performance.now(), t = e.timeStamp; return t > 0 && t <= n && n - t < 500 ? t : n; }
+  timer.addEventListener('pointerdown', function (e) {
+    if (!full || adOpen() || (e.pointerType === 'mouse' && e.button)) return;
+    if (state === 'running') eat = true; else if (!Object.keys(pts).length) eat = false;
+    if (state !== 'running' && e.target.closest && e.target.closest('button')) return;
+    pts[e.pointerId] = 1; audioInit(); down(when(e));
+  });
+  timer.addEventListener('pointerup', function (e) {
+    if (!full || !pts[e.pointerId]) return;
+    delete pts[e.pointerId]; up(when(e));
+  });
+  timer.addEventListener('pointercancel', function (e) {
+    if (!full || !pts[e.pointerId]) return;
+    delete pts[e.pointerId];
+    if (state === 'hold' || state === 'ready') { clearTimeout(holdTimer); setState('idle'); }
+    else if (swallowUp) up();
+  });
+  timer.addEventListener('click', function (e) { if (full && eat) { eat = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  timer.addEventListener('contextmenu', function (e) { if (full) e.preventDefault(); });
+
+  $('start').addEventListener('click', function () { if (SMALL.matches) openFull(); else openTimer(); });
+  $('back').addEventListener('click', function () { this.blur(); if (!full) closeTimer(); else if (pushed) history.back(); else closeFull(); });
   $('sndbtn').addEventListener('click', function () {
     this.blur(); sndOn = !sndOn; this.classList.toggle('off', !sndOn);
     this.setAttribute('aria-pressed', sndOn); this.setAttribute('aria-label', sndOn ? T.on : T.off);
@@ -219,8 +297,9 @@
   /* ---------- 플레이 버튼 위치별 측정 ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-place]') : null;
-    if (a) ev('cube_demo_play_click', { place: a.getAttribute('data-place') });
+    if (a) ev('cube_demo_play_click', { place: a.getAttribute('data-place'), link_id: 'play-' + a.getAttribute('data-place') });
   });
+  (function () { var L = document.querySelectorAll('a[data-place]'), i; for (i = 0; i < L.length; i++) if (!L[i].id) L[i].id = 'play-' + L[i].getAttribute('data-place'); })();
 
   /* ---------- 유튜브 영상: 클릭 시 플레이어 로드 ---------- */
   (function () {
