@@ -103,14 +103,30 @@
    ],
    "until": "2027-01-10",
    "ts": 1798844547
+  },
+  {
+   "n": 7,
+   "name": "벨킨 INC015bt",
+   "hook": "노트북 포트, 두 개뿐이라면?",
+   "kind": "product",
+   "link": "https://link.coupang.com/a/jXxpcVvrI4",
+   "img": "img/7.webp",
+   "yt": "f_SNkkOgYNs",
+   "tags": [
+    "추천템",
+    "벨킨",
+    "멀티허브"
+   ],
+   "until": "2027-01-31",
+   "ts": 1798855382
   }
  ],
  "hot": [
+  6,
   1,
   2,
   4,
-  5,
-  6,
-  3
+  7,
+  5
  ]
 }
