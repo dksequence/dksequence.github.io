@@ -135,14 +135,30 @@
    ],
    "until": "2027-02-28",
    "ts": 1798866221
+  },
+  {
+   "n": 9,
+   "name": "로보락 Qrevo L Pro",
+   "hook": "걸레 빨기, 도크에 맡긴다면 어떨까요?",
+   "kind": "product",
+   "link": "https://link.coupang.com/a/jXxoBw3ULk",
+   "img": "img/9.webp",
+   "yt": "gk19No5t5Hw",
+   "tags": [
+    "추천템",
+    "로보락",
+    "로봇청소기"
+   ],
+   "until": "",
+   "ts": 1798877060
   }
  ],
  "hot": [
   6,
-  1,
   7,
   2,
-  8,
-  5
+  4,
+  9,
+  8
  ]
 }
