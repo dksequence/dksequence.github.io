@@ -151,14 +151,30 @@
    ],
    "until": "",
    "ts": 1798877060
+  },
+  {
+   "n": 10,
+   "name": "필립스 TAR1509",
+   "hook": "라디오만 간단히 듣고 싶은 날이라면",
+   "kind": "product",
+   "link": "https://link.coupang.com/a/jXxpNeCzCu",
+   "img": "img/10.webp",
+   "yt": "Of6QPJs-RmY",
+   "tags": [
+    "추천템",
+    "필립스",
+    "라디오"
+   ],
+   "until": "",
+   "ts": 1798887903
   }
  ],
  "hot": [
   6,
   7,
-  2,
   4,
-  9,
-  8
+  5,
+  10,
+  9
  ]
 }
